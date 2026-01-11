@@ -25,10 +25,6 @@ router = APIRouter()
 
 @router.post("/estimate-food", response_model=EstimateFoodResponse)
 async def estimate_food(request: EstimateFoodRequest):
-    """
-    Estimate nutrition from natural language food description.
-    Returns normalized foods, confidence level, and assumptions.
-    """
     try:
         result = await estimate_food_description(request.foodDescription)
         return result
@@ -37,10 +33,6 @@ async def estimate_food(request: EstimateFoodRequest):
 
 @router.post("/get-nutrition", response_model=GetNutritionResponse)
 async def get_nutrition(request: GetNutritionRequest):
-    """
-    Get detailed nutrition data for normalized foods.
-    Calls external nutrition APIs (USDA, FatSecret, etc.)
-    """
     try:
         result = await get_nutrition_data(request.normalizedFoods)
         return result
@@ -49,10 +41,6 @@ async def get_nutrition(request: GetNutritionRequest):
 
 @router.post("/log-food", response_model=LogFoodResponse)
 async def log_food(request: LogFoodRequest):
-    """
-    Log food entry to database after user confirmation.
-    Returns success status and updated daily totals.
-    """
     try:
         result = await log_food_entry(
             user_id=request.userId,
@@ -69,10 +57,6 @@ async def log_food(request: LogFoodRequest):
 
 @router.post("/log-food-for-date", response_model=LogFoodForDateResponse)
 async def log_food_for_date(request: LogFoodForDateRequest, date: str):
-    """
-    Log food entry to database for a given date after user confirmation.
-    Returns success status and updated nutrition totals for the date.
-    """
     try:
         result = await log_food_entry_for_date(
             user_id=request.userId,
@@ -89,7 +73,6 @@ async def log_food_for_date(request: LogFoodForDateRequest, date: str):
 
 @router.get("/daily-totals/{user_id}", response_model=DailyTotalsResponse)
 async def get_user_daily_totals(user_id: str):
-    """Get today's nutrition totals for a user"""
     try:
         result = await get_daily_totals(user_id)
         return result
@@ -98,7 +81,6 @@ async def get_user_daily_totals(user_id: str):
 
 @router.get("/daily-totals-for-date/{user_id}/{date}", response_model=DailyTotalsForDateResponse)
 async def get_user_daily_totals_for_date(user_id: str, date: str):
-    """Get the nutrition totals for a user for a given date"""
     try:
         result = await get_daily_totals_for_date(user_id, date)
         return result
@@ -107,7 +89,6 @@ async def get_user_daily_totals_for_date(user_id: str, date: str):
 
 @router.get("/daily-log/{user_id}")
 async def get_user_daily_log(user_id: str):
-    """Get today's food log for a user"""
     try:
         result = await get_daily_log(user_id)
         return result

@@ -6,27 +6,19 @@ USDA_API_KEY = os.getenv("USDA_API_KEY")
 USDA_BASE_URL = "https://api.nal.usda.gov/fdc/v1"
 
 async def get_nutrition_data(normalized_foods: List[str]) -> Dict:
-    """
-    Get nutrition data from USDA API
-    Returns: list of foods with nutrition info
-    """
     foods_data = []
     
     for food in normalized_foods:
-        # Try to get from USDA API
         nutrition = await search_usda(food)
-        
         if nutrition:
             foods_data.append(nutrition)
         else:
-            # Fallback to generic estimates if API fails
             foods_data.append(generic_estimate(food))
     
     return {"foods": foods_data}
 
 
 async def search_usda(food_name: str) -> Dict:
-    """Search USDA FoodData Central API"""
     if not USDA_API_KEY:
         return None
     

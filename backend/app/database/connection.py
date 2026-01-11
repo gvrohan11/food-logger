@@ -1,6 +1,9 @@
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo.server_api import ServerApi
+from dotenv import load_dotenv
+
+load_dotenv()
 
 MONGODB_URL = os.getenv("MONGODB_URL")
 
@@ -14,9 +17,8 @@ food_logs_collection = db.food_logs
 
 
 async def ping_db():
-    """Test MongoDB connection"""
     try:
         await client.admin.command('ping')
-        print("✅ MongoDB connected!")
+        print("MongoDB connected!")
     except Exception as e:
-        print(f"❌ MongoDB connection failed: {e}")
+        print(f"MongoDB connection failed: {e}")

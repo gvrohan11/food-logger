@@ -12,7 +12,6 @@ async def log_food_entry(
     protein: float,
     time: str = None
 ) -> Dict:
-    """Log food entry to MongoDB"""
     
     # Create timestamp
     if time and isinstance(time, str):
@@ -54,10 +53,6 @@ async def log_food_entry_for_date(
     protein: float,
     date_str: str
 ) -> Dict:
-    """
-    Log food entry for a specific date (not today).
-    Useful for backfilling or correcting past entries.
-    """
     
     # Parse the date string
     target_date = datetime.fromisoformat(date_str).date()
@@ -89,7 +84,6 @@ async def log_food_entry_for_date(
     }
 
 async def get_daily_totals(user_id: str) -> Dict:
-    """Get today's nutrition totals for a user"""
     today_start = datetime.combine(date.today(), datetime.min.time())
     today_end = datetime.combine(date.today(), datetime.max.time())
     
@@ -125,7 +119,6 @@ async def get_daily_totals(user_id: str) -> Dict:
     return {"calories": 0, "fat": 0, "carbs": 0, "protein": 0}
 
 async def get_daily_totals_for_date(user_id: str, date_str: str) -> Dict:
-    """Get nutrition totals for a specific date"""
     target_date = datetime.fromisoformat(date_str).date()
     start = datetime.combine(target_date, datetime.min.time())
     end = datetime.combine(target_date, datetime.max.time())
@@ -161,7 +154,6 @@ async def get_daily_totals_for_date(user_id: str, date_str: str) -> Dict:
     return {"calories": 0, "fat": 0, "carbs": 0, "protein": 0}
 
 async def get_daily_log(user_id: str) -> List[Dict]:
-    """Get today's food log for a user"""
     today_start = datetime.combine(date.today(), datetime.min.time())
     today_end = datetime.combine(date.today(), datetime.max.time())
     
@@ -171,8 +163,6 @@ async def get_daily_log(user_id: str) -> List[Dict]:
     }).sort("logged_at", -1)
     
     logs = await cursor.to_list(length=100)
-    
-    # Convert ObjectId to string for JSON
     for log in logs:
         log["_id"] = str(log["_id"])
         log["logged_at"] = log["logged_at"].isoformat()
